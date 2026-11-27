@@ -1,0 +1,166 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.wongani.familyplanning"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.CAMERA" />
+11-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:4:5-65
+11-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:4:22-62
+12
+13    <uses-feature
+13-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:5:5-85
+14        android:name="android.hardware.camera"
+14-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:5:19-57
+15        android:required="false" />
+15-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:5:58-82
+16
+17    <permission
+17-->[androidx.core:core:1.13.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\a7f515eb2be29f4f165a18fffcbd0519\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+18        android:name="com.wongani.familyplanning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+18-->[androidx.core:core:1.13.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\a7f515eb2be29f4f165a18fffcbd0519\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+19        android:protectionLevel="signature" />
+19-->[androidx.core:core:1.13.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\a7f515eb2be29f4f165a18fffcbd0519\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+20
+21    <uses-permission android:name="com.wongani.familyplanning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+21-->[androidx.core:core:1.13.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\a7f515eb2be29f4f165a18fffcbd0519\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+21-->[androidx.core:core:1.13.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\a7f515eb2be29f4f165a18fffcbd0519\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+22
+23    <application
+23-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:7:5-37:19
+24        android:name="com.wongani.familyplanning.FamilyPlanningApplication"
+24-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:8:9-50
+25        android:allowBackup="true"
+25-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:9:9-35
+26        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+26-->[androidx.core:core:1.13.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\a7f515eb2be29f4f165a18fffcbd0519\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+27        android:extractNativeLibs="false"
+28        android:icon="@android:drawable/sym_def_app_icon"
+28-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:10:9-58
+29        android:label="@string/app_name"
+29-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:11:9-41
+30        android:roundIcon="@android:drawable/sym_def_app_icon"
+30-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:12:9-63
+31        android:supportsRtl="true"
+31-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:13:9-35
+32        android:theme="@android:style/Theme.Material.Light.NoActionBar" >
+32-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:14:9-72
+33        <activity
+33-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:16:9-25:20
+34            android:name="com.wongani.familyplanning.MainActivity"
+34-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:17:13-41
+35            android:exported="true"
+35-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:18:13-36
+36            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+36-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:19:13-76
+37            android:windowSoftInputMode="adjustResize" >
+37-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:20:13-55
+38            <intent-filter>
+38-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:21:13-24:29
+39                <action android:name="android.intent.action.MAIN" />
+39-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:22:17-69
+39-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:22:25-66
+40
+41                <category android:name="android.intent.category.LAUNCHER" />
+41-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:23:17-77
+41-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:23:27-74
+42            </intent-filter>
+43        </activity>
+44
+45        <provider
+46            android:name="androidx.core.content.FileProvider"
+46-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:28:13-62
+47            android:authorities="com.wongani.familyplanning.fileprovider"
+47-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:29:13-64
+48            android:exported="false"
+48-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:30:13-37
+49            android:grantUriPermissions="true" >
+49-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:31:13-47
+50            <meta-data
+50-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:32:13-34:54
+51                android:name="android.support.FILE_PROVIDER_PATHS"
+51-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:33:17-67
+52                android:resource="@xml/file_paths" />
+52-->C:\Users\bed_com_07_22\.gemini\antigravity\scratch\FamilyPlanningApp\app\src\main\AndroidManifest.xml:34:17-51
+53        </provider>
+54        <provider
+54-->[androidx.emoji2:emoji2:1.3.0] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\f9bce4cdcc23cd6de69127a184b49d0a\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+55            android:name="androidx.startup.InitializationProvider"
+55-->[androidx.emoji2:emoji2:1.3.0] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\f9bce4cdcc23cd6de69127a184b49d0a\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+56            android:authorities="com.wongani.familyplanning.androidx-startup"
+56-->[androidx.emoji2:emoji2:1.3.0] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\f9bce4cdcc23cd6de69127a184b49d0a\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+57            android:exported="false" >
+57-->[androidx.emoji2:emoji2:1.3.0] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\f9bce4cdcc23cd6de69127a184b49d0a\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+58            <meta-data
+58-->[androidx.emoji2:emoji2:1.3.0] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\f9bce4cdcc23cd6de69127a184b49d0a\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+59                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+59-->[androidx.emoji2:emoji2:1.3.0] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\f9bce4cdcc23cd6de69127a184b49d0a\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+60                android:value="androidx.startup" />
+60-->[androidx.emoji2:emoji2:1.3.0] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\f9bce4cdcc23cd6de69127a184b49d0a\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+61            <meta-data
+61-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\05053501be6d437d59784a06c1dba823\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:29:13-31:52
+62                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+62-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\05053501be6d437d59784a06c1dba823\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:30:17-78
+63                android:value="androidx.startup" />
+63-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\05053501be6d437d59784a06c1dba823\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:31:17-49
+64            <meta-data
+64-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+65                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+65-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+66                android:value="androidx.startup" />
+66-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+67        </provider>
+68
+69        <service
+69-->[androidx.room:room-runtime:2.6.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\8dfa5b8e6c349a28db63c0b8daf38c3c\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+70            android:name="androidx.room.MultiInstanceInvalidationService"
+70-->[androidx.room:room-runtime:2.6.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\8dfa5b8e6c349a28db63c0b8daf38c3c\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+71            android:directBootAware="true"
+71-->[androidx.room:room-runtime:2.6.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\8dfa5b8e6c349a28db63c0b8daf38c3c\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+72            android:exported="false" />
+72-->[androidx.room:room-runtime:2.6.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\8dfa5b8e6c349a28db63c0b8daf38c3c\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+73
+74        <receiver
+74-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+75            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+75-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+76            android:directBootAware="false"
+76-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+77            android:enabled="true"
+77-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+78            android:exported="true"
+78-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+79            android:permission="android.permission.DUMP" >
+79-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+80            <intent-filter>
+80-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+81                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+81-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+81-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+82            </intent-filter>
+83            <intent-filter>
+83-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+84                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+84-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+84-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+85            </intent-filter>
+86            <intent-filter>
+86-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+87                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+87-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+87-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+88            </intent-filter>
+89            <intent-filter>
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+90                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+90-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+90-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\bed_com_07_22\.gradle\caches\8.9\transforms\d75c130657d5f06f7e0358e096330b96\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+91            </intent-filter>
+92        </receiver>
+93    </application>
+94
+95</manifest>

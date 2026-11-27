@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Family Planning Project – Test Specification and Test Cases</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 20mm 15mm 20mm 15mm;
+  }
+  body {
+    font-family: "Segoe UI", "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a1a;
+    line-height: 1.45;
+    font-size: 10pt;
+    margin: 0;
+    padding: 20px;
+    background: #fff;
+  }
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 11pt;
+    border-bottom: 2px solid #2e7d32;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    color: #1b5e20;
+  }
+  .doc-title {
+    font-size: 14pt;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 12px 0 2px 0;
+    color: #111;
+  }
+  .doc-subtitle {
+    font-size: 10.5pt;
+    font-style: italic;
+    text-align: center;
+    color: #444;
+    margin-bottom: 18px;
+  }
+  h2 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin: 16px 0 8px 0;
+    color: #1b5e20;
+    border-bottom: 1px solid #c8e6c9;
+    padding-bottom: 3px;
+  }
+  h3.tc-heading {
+    font-size: 11pt;
+    font-weight: bold;
+    margin: 18px 0 6px 0;
+    color: #222;
+  }
+  table.tc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    page-break-inside: avoid;
+    font-size: 9.5pt;
+  }
+  table.tc-table th, table.tc-table td {
+    border: 1px solid #444;
+    padding: 6px 9px;
+    vertical-align: top;
+  }
+  table.tc-table td.label-col {
+    width: 18%;
+    font-weight: bold;
+    background-color: #f7f9f7;
+    color: #111;
+  }
+  table.tc-table td.val-col {
+    width: 82%;
+  }
+  .positive-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 8.5pt;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+  }
+  .negative-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 8.5pt;
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+  }
+  .priority-high {
+    font-weight: bold;
+    color: #b71c1c;
+  }
+  .priority-med {
+    font-weight: bold;
+    color: #e65100;
+  }
+  .priority-low {
+    font-weight: bold;
+    color: #455a64;
+  }
+  .status-pass {
+    font-weight: bold;
+    color: #2e7d32;
+  }
+  ol {
+    margin: 0;
+    padding-left: 18px;
+  }
+  ol li {
+    margin-bottom: 3px;
+  }
+  ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .print-btn {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    background: #2e7d32;
+    color: #fff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 11pt;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .print-btn:hover {
+    background: #1b5e20;
+  }
+  @media print {
+    .print-btn { display: none; }
+    body { padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+<div class="page-header">
+  <span>BED-COM-07-22</span>
+  <span>WONGANI MALIVENJI</span>
+</div>
+
+<div class="doc-title">FAMILY PLANNING PROJECT TEST SPECIFICATION AND TEST CASES</div>
+<div class="doc-subtitle">Mobile Applications Development Project – 4th Year Test Design Submission</div>
+
+<h2>1. Project Information</h2>
+<table class="tc-table" style="margin-bottom: 24px;">
+  <tr>
+    <td class="label-col">Student Name</td>
+    <td class="val-col">Wongani Malivenji</td>
+  </tr>
+  <tr>
+    <td class="label-col">Student ID</td>
+    <td class="val-col">BED-COM-07-22</td>
+  </tr>
+  <tr>
+    <td class="label-col">Application Name</td>
+    <td class="val-col"><strong>Family Planning Application:</strong> A Native Android Collaborative Goal and Task Management System for Families</td>
+  </tr>
+  <tr>
+    <td class="label-col">Target Platform</td>
+    <td class="val-col">Android 14 / Android Studio</td>
+  </tr>
+  <tr>
+    <td class="label-col">Date</td>
+    <td class="val-col">26/10/2026</td>
+  </tr>
+  <tr>
+    <td class="label-col">Template Version</td>
+    <td class="val-col">v1.0</td>
+  </tr>
+</table>
+
+<h2>2. Test Cases</h2>
+
+<!-- TC 1 -->
+<h3 class="tc-heading">Test Case 1: Successful User Login (Administrator)</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_AUTH_001</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that a registered Family Administrator can log in with their selected profile and valid PIN.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">The application is installed, Room database pre-populated with administrator profile (Wongani Malivenji), and account status is approved (<code>isApproved = true</code>).</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Selected Member: Wongani Malivenji (Father) [Admin]<br>Password / PIN: 1234</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Launch the Family Planning application.</li>
+        <li>On the Sign In screen, tap the "Family Member" dropdown selector.</li>
+        <li>Select "Wongani Malivenji (Father) [Admin]".</li>
+        <li>Enter PIN "1234" in the Password / PIN field.</li>
+        <li>Tap the "Sign In as Administrator" button.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The user is authenticated and navigated to the Family Planner dashboard with full Administrator privileges (access to "Create Plan" FAB, "Add Member", "Pending Approvals", and task valuation features).</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">An active session is established with <code>currentUser</code> set to Wongani Malivenji (<code>isAdmin = true</code>), and the user remains logged in.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 2 -->
+<h3 class="tc-heading">Test Case 2: Successful User Login (Family Member)</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_AUTH_002</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that a registered family member can log in with their assigned profile and valid PIN.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">The application is installed and active family member profiles (e.g. Tione Malivenji) are present in the database.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Selected Member: Tione Malivenji (Son) [Member]<br>Password / PIN: 1234</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Launch the Family Planning application.</li>
+        <li>Tap the "Family Member" dropdown selector.</li>
+        <li>Select "Tione Malivenji (Son) [Member]".</li>
+        <li>Enter the correct PIN "1234" in the password field.</li>
+        <li>Tap the "Sign In as Member" button.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The user is authenticated and navigated to the dashboard in Member mode (can view family plans, open "My Responsibilities", update assigned tasks, and participate in family chat, but cannot create plans or approve new members).</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">An active session is established with <code>currentUser</code> set to Tione Malivenji (<code>isAdmin = false</code>), and the user remains logged in.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 3 -->
+<h3 class="tc-heading">Test Case 3: Login with Invalid Password / PIN</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_AUTH_003</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that login is blocked and an appropriate error message is displayed when an incorrect PIN is entered.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="negative-badge">Negative</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">The application is installed and the Login screen is displayed.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Selected Member: Wongani Malivenji (Admin)<br>Password / PIN: 9999 (invalid)</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Open the Login screen.</li>
+        <li>Select "Wongani Malivenji (Father) [Admin]" from the profile menu.</li>
+        <li>Enter an incorrect PIN "9999" in the Password field.</li>
+        <li>Tap the "Sign In as Administrator" button.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">Authentication fails. The error message <em>"Incorrect password. Default PIN is 1234."</em> is displayed in red below the input field. The user remains on the Login screen.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">No user session is created (<code>isLoggedIn</code> remains false), and dashboard access is denied.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 4 -->
+<h3 class="tc-heading">Test Case 4: Login Blocked for Unapproved Account</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_AUTH_004</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that login is prohibited for a user account that has submitted registration but has not yet been approved by the Administrator.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="negative-badge">Negative</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">A new member has submitted a sign-up request with approval status <code>isApproved = false</code>.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Selected Member: Kondwani Phiri (Uncle) [Pending Approval]<br>Password / PIN: 1234</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Launch the application to open the Login screen.</li>
+        <li>Select the unapproved user "Kondwani Phiri" from the dropdown.</li>
+        <li>Enter password "1234".</li>
+        <li>Tap the "Sign In as Member" button.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">Access is blocked. The warning banner <em>"⏳ Account Pending Approval. An Administrator must approve your registration before you can log in."</em> is displayed.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">No authentication session is initiated; user remains strictly on the Login screen until approved.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 5 -->
+<h3 class="tc-heading">Test Case 5: Successful User Registration (Sign-Up)</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_AUTH_005</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that a new family member can submit an account registration request with personal details and profile picture.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">Application is open on the Login screen and device camera/storage permissions are granted.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Full Name: Kondwani Phiri<br>Relationship: Uncle<br>Role: Family Member<br>Phone: +265 999 888 777<br>Password: pass1234<br>Confirm Password: pass1234<br>Photo: Selected via camera or gallery picker</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>On the Login screen, tap the "Sign Up" button.</li>
+        <li>Tap "Upload Photo (Camera/Gallery)" and capture or choose an avatar image.</li>
+        <li>Enter "Kondwani Phiri" in the Full Name field.</li>
+        <li>Select "Uncle" from the Relationship dropdown.</li>
+        <li>Select "Family Member" from the Account Role dropdown.</li>
+        <li>Enter "+265 999 888 777" in the Phone field.</li>
+        <li>Enter "pass1234" into both Password and Confirm Password fields.</li>
+        <li>Tap the "Submit Sign-Up Request" button.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">A confirmation dialog <em>"Registration Submitted! ⏳"</em> appears informing the user that their request requires Administrator approval. The account record is saved in SQLite with <code>isApproved = false</code>.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">The member record is queued in <code>pendingMembers</code> waiting for Admin approval. Tapping "Return to Sign In" navigates back to the Login screen.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 6 -->
+<h3 class="tc-heading">Test Case 6: Registration with Missing Required Fields or Password Mismatch</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_AUTH_006</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that sign-up submission is rejected when the full name is missing, password is shorter than 4 characters, or passwords do not match.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="negative-badge">Negative</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-med">Medium</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">The application is open on the Create Family Account (Sign-Up) screen.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Full Name: (empty)<br>Password: 123<br>Confirm Password: 456</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Open the Sign-Up screen.</li>
+        <li>Leave the Full Name field blank.</li>
+        <li>Enter "123" in Password and "456" in Confirm Password.</li>
+        <li>Tap "Submit Sign-Up Request".</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">Validation blocks submission. The error message <em>"Please enter your full name."</em> is displayed. If name is supplied, the error <em>"Password must be at least 4 characters."</em> or <em>"Passwords do not match."</em> is displayed.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">No member record is written to the database; the user remains on the Sign-Up screen with entered inputs preserved.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 7 -->
+<h3 class="tc-heading">Test Case 7: Successful Creation of Family Plan by Administrator</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_PLAN_001</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that a logged-in Administrator can create a new family plan with title, category, description, and target date.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">Administrator is logged in (Wongani Malivenji) and the Plans List screen is active.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Plan Name: Solar Power Installation<br>Plan Category: Housing<br>Short Description: Install 5kVA solar inverter and battery backup system at the family home.<br>Target Date: 2026-11-30</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Open the Plans screen as Administrator.</li>
+        <li>Tap the floating action button "+ Create Plan".</li>
+        <li>Enter "Solar Power Installation" in the Plan Name field.</li>
+        <li>Select "Housing" from the Plan Category dropdown.</li>
+        <li>Enter the description in the Short Description field.</li>
+        <li>Set the target date to "2026-11-30".</li>
+        <li>Tap the "Save Plan" button.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The dialog closes, the plan is persisted in the database with status <code>PENDING</code>, and it appears immediately in the Plans list with a "Housing" category badge and a 0% progress bar.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">A new record is added to the <code>family_plans</code> table, and the total plan count increments by 1.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 8 -->
+<h3 class="tc-heading">Test Case 8: Plan Creation Blocked with Missing Required Title</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_PLAN_002</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that plan creation is blocked when the required Plan Name field is left empty.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="negative-badge">Negative</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-med">Medium</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">Administrator is logged in and the "Create Family Plan" dialog is open.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Plan Name: (empty)<br>Plan Category: Business<br>Short Description: Commercial poultry farming.<br>Target Date: 2026-12-31</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Open the "Create Family Plan" dialog.</li>
+        <li>Leave the "Plan Name *" field empty.</li>
+        <li>Fill in the description and target date.</li>
+        <li>Tap the "Save Plan" button.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The dialog remains open. The Plan Name text field is highlighted in red error state with the supporting text <em>"Plan name is required"</em>. No plan is saved.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">The database remains unmodified, and the owner stays on the dialog to correct the input.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 9 -->
+<h3 class="tc-heading">Test Case 9: Successful Plan Filtering and Keyword Search</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_SEARCH_001</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that users can filter plans by status (All, Ongoing, Pending, Completed) and search plans by title, description, or category keyword.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">User is logged in, and plans in various statuses (Housing, Education, Business, Event) exist in the database.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Filter Chip: Ongoing Plans<br>Search Query: House</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Navigate to the Plans screen.</li>
+        <li>Tap the "Ongoing Plans" filter chip.</li>
+        <li>Verify that only plans with status <code>IN_PROGRESS</code> are shown.</li>
+        <li>Enter "House" in the search bar at the top of the screen.</li>
+        <li>Observe the filtered plans list.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The list updates dynamically in real-time, displaying only ongoing plans matching the query "House" (e.g. <em>"Building a Family House"</em>). Unrelated and non-matching plans are hidden.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">The active filter chip and search query are preserved in ViewModel state.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 10 -->
+<h3 class="tc-heading">Test Case 10: Plan Search with No Matching Results</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_SEARCH_002</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that the application displays a clean empty-state message when a search query returns no matching plans.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="negative-badge">Negative</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-low">Low</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">User is logged in and on the Plans screen.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Search Query: NonExistentGoalXYZ</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Tap the search input field on the Plans screen.</li>
+        <li>Type "NonExistentGoalXYZ".</li>
+        <li>View the search results display area.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">No plan cards are displayed. An empty state indicator and informative message are displayed indicating that no family plans match the search criteria.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">Tapping the clear icon (X) removes the query and immediately restores all family plans.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 11 -->
+<h3 class="tc-heading">Test Case 11: Successful Task Creation and Assignment to Family Member</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_TASK_001</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that an Administrator can add a new task to a plan, assign it to a family member, set a deadline, and create target checklist items.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">Administrator is logged in and viewing the Plan Details of an active plan (<em>"Building a Family House"</em>).</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">
+      Task Title: Install Solar Water Heater<br>
+      Assigned Responsibility: Tione Malivenji (Son)<br>
+      Deadline: 2026-11-20<br>
+      Target Checklist Items:
+      <ul>
+        <li>Procure 200L solar tank</li>
+        <li>Mount rooftop collector brackets</li>
+        <li>Connect plumbing piping to bathrooms</li>
+      </ul>
+      Description: Coordinate with certified plumber.
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Open "Building a Family House" from the Plans list.</li>
+        <li>Tap the floating action button "+ Add Task".</li>
+        <li>Enter "Install Solar Water Heater" in the Task Title field.</li>
+        <li>Select "Tione Malivenji (Son - MEMBER)" from the assigned member dropdown.</li>
+        <li>Enter the target checklist items (one per line).</li>
+        <li>Set the deadline date to "2026-11-20".</li>
+        <li>Enter instructions in the Description field and tap "Add Task".</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The dialog closes. The task is created with status <code>PENDING</code>, assigned to Tione Malivenji, and displayed in the plan's task list with 3 target checklist items and an orange "Pending" badge.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">A new <code>PlanTask</code> record is stored in Room linked to the parent plan ID.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 12 -->
+<h3 class="tc-heading">Test Case 12: Task Creation Blocked with Missing Title</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_TASK_002</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that adding a task is blocked when the Task Title field is left blank.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="negative-badge">Negative</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-med">Medium</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">Administrator is on the "Add Task to Plan" dialog.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Task Title: (empty)<br>Assigned Member: Limbani Malivenji<br>Deadline: 2026-10-30</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Open the "Add Task to Plan" dialog.</li>
+        <li>Leave the Task Title field blank.</li>
+        <li>Select an assigned member and deadline.</li>
+        <li>Tap the "Add Task" button.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The task is not submitted. The text field highlights in error with supporting text <em>"Task title is required"</em>. The dialog remains open.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">No invalid or empty task record is inserted into the database.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 13 -->
+<h3 class="tc-heading">Test Case 13: Member Task Progress Update with Targets and Photo Evidence</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_TASK_003</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that an assigned family member can update task status, tick completed checklist targets, record custom work done, and attach photo evidence.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">Family member (Tione Malivenji) is logged in and has an assigned task with checklist targets.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">
+      Task: Procure 120 bags of cement and gravel<br>
+      Status: In Progress<br>
+      Completed Targets Checked: "120 Cement bags" and "Transport arrangement"<br>
+      Custom Work Done: Secured discounted bulk rate and arranged dry on-site storage.<br>
+      Photo Evidence: Image captured via camera / gallery<br>
+      Notes: Cement delivered on site; gravel delivery expected tomorrow.
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Log in as Tione Malivenji and tap the "My Tasks" bottom navigation tab.</li>
+        <li>Locate the assigned task and tap "Update Progress".</li>
+        <li>Change the Task Status dropdown to "In Progress".</li>
+        <li>Check the checkboxes next to completed target items.</li>
+        <li>Enter details in the "Additional Custom Work Done" field.</li>
+        <li>Tap "Upload Photo (Camera/Gallery)" and attach photo evidence.</li>
+        <li>Enter notes in General Report and tap "Save Progress & Notify Admin".</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The dialog closes and changes are saved. The task card updates to reflect completed targets, displays the attached photo thumbnail, and sets a review flag badge (<code>needsAdminReview = true</code>).</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">The <code>plan_tasks</code> record is updated in SQLite with new status, target strings, photo URI, custom notes, and <code>needsAdminReview = true</code>.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 14 -->
+<h3 class="tc-heading">Test Case 14: Administrator Task Valuation and Work Rating</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_ADMIN_001</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that an Administrator can review submitted progress, inspect uploaded photo evidence, and officially value the task completion percentage.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">Administrator is logged in and a task has been flagged with submitted member work (<code>needsAdminReview = true</code>).</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Task: Complete foundation concrete and ground slab<br>Admin Valuation Slider: 85%</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Log in as Administrator (Wongani Malivenji).</li>
+        <li>Open the Plan Details containing the task under review.</li>
+        <li>Tap the "Value Work" button on the task card.</li>
+        <li>Inspect the member's photo evidence, completed checklist items, and reported custom work.</li>
+        <li>Move the valuation slider to 85%.</li>
+        <li>Tap "Approve & Save Percentage".</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The valuation is confirmed. The task's effective progress is updated to 85% (<code>adminValuedPercentage = 85</code>), and the parent plan's overall progress bar recalculates accordingly.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col"><code>adminValuedPercentage</code> is persisted in the database, and the review badge is cleared.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 15 -->
+<h3 class="tc-heading">Test Case 15: Administrator Dispatch of Task Reminder</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_ADMIN_002</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that an Administrator can dispatch a targeted reminder message to the family member responsible for a task.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-med">Medium</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">Administrator is logged in and viewing an ongoing or pending task.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Task: Collect university semester fee invoices<br>Assigned Member: Tione Malivenji<br>Reminder Message: Please submit the stamped bank deposit receipt before Friday 3 PM.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Open the plan containing the task.</li>
+        <li>Tap the reminder bell icon on the task card.</li>
+        <li>In the "Remind Task Taker" dialog, type the custom reminder message.</li>
+        <li>Tap "Send Reminder".</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The reminder is sent. A confirmation timestamp (e.g. <em>"Sent 14:30, Oct 26"</em>) and the reminder banner appear on the task card, visible to the member in their "My Tasks" screen.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col"><code>lastReminderMessage</code> and <code>lastReminderTime</code> are updated on the task record in SQLite.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 16 -->
+<h3 class="tc-heading">Test Case 16: Administrator Approval of Pending Member Account</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_ADMIN_003</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that an Administrator can review and approve a pending family member account registration.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">Administrator is logged in and at least one pending registration exists in <code>pendingMembers</code>.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Pending Member: Kondwani Phiri (Uncle - Member)</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Log in as Administrator.</li>
+        <li>On the Family Roster screen or Top Bar, tap the "Pending Approvals" badge.</li>
+        <li>In the "Pending Account Approvals" dialog, locate "Kondwani Phiri".</li>
+        <li>Verify the applicant's name, relation, and phone.</li>
+        <li>Tap the green "Approve" button.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The applicant is removed from the pending list and added to the active family roster. Kondwani Phiri can now successfully log in with his registered PIN.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">In <code>family_members</code>, <code>isApproved</code> is updated to <code>true</code>.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 17 -->
+<h3 class="tc-heading">Test Case 17: Administrator Rejection of Pending Member Account</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_ADMIN_004</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that an Administrator can reject and delete an unauthorized or invalid sign-up request.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="negative-badge">Negative</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-med">Medium</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">Administrator is logged in and an unwanted sign-up request is waiting in <code>pendingMembers</code>.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Pending Member: Unknown Guest</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Open the "Pending Account Approvals" dialog as Administrator.</li>
+        <li>Locate the unwanted registration request.</li>
+        <li>Tap the red "Reject" button.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The registration is rejected and removed from the queue. The record is permanently deleted from the database, preventing unauthorized access.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">The record is purged from <code>family_members</code>.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 18 -->
+<h3 class="tc-heading">Test Case 18: Family Group Communication and Real-Time Chat Messaging</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_COMM_001</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that family members and administrators can exchange real-time messages in the Family Group Chat.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-high">High</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">User is logged in to the application.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Sender: Wongani Malivenji<br>Message Text: Family meeting scheduled for Sunday 4 PM to review house construction progress.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>From the top application bar, tap the group chat icon.</li>
+        <li>In the "Malivenji Family Group Chat" dialog, view the message history.</li>
+        <li>Tap the text input box at the bottom and type the test message.</li>
+        <li>Tap the "Send" button.</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The message is posted immediately. It appears as an outgoing chat bubble with the sender's name ("Wongani Malivenji"), avatar, message body, and current timestamp.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">The message is saved to the <code>chat_messages</code> table and is visible to all family members opening the chat.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 19 -->
+<h3 class="tc-heading">Test Case 19: Completed Plans Archival and Historical Progress Review</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_ARCH_001</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that completed plans (all tasks completed, 100% progress) are automatically archived and accessible under the Archive tab.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-med">Medium</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">User is logged in and at least one completed plan exists in the database (<em>"Organizing Annual Family Reunion"</em>).</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Plan: Organizing Annual Family Reunion<br>Status: COMPLETED (2/2 tasks completed)</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Tap the "Archive" (Completed Plans) icon on the bottom navigation bar.</li>
+        <li>View the list of archived family plans.</li>
+        <li>Tap on "Organizing Annual Family Reunion".</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The screen displays the completed plan with a green 100% progress bar and completed status badge. Tapping it opens the Plan Details screen showing the full task history.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">Active ongoing plans remain uncluttered while historical plans are safely retained.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+<!-- TC 20 -->
+<h3 class="tc-heading">Test Case 20: Administrator Plan Deletion with Cascading Tasks Cleanup</h3>
+<table class="tc-table">
+  <tr>
+    <td class="label-col">Test Case ID</td>
+    <td class="val-col"><strong>FP_PLAN_003</strong></td>
+  </tr>
+  <tr>
+    <td class="label-col">Description</td>
+    <td class="val-col">Verify that an Administrator can delete a family plan, and all child tasks linked to that plan are cascade deleted.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Type</td>
+    <td class="val-col"><span class="positive-badge">Positive</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Priority</td>
+    <td class="val-col"><span class="priority-med">Medium</span></td>
+  </tr>
+  <tr>
+    <td class="label-col">Prerequisites</td>
+    <td class="val-col">Administrator is logged in and viewing the Plan Details of a plan with child tasks.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Data</td>
+    <td class="val-col">Target Plan: Test Sample Plan (containing 2 child tasks)</td>
+  </tr>
+  <tr>
+    <td class="label-col">Test Steps</td>
+    <td class="val-col">
+      <ol>
+        <li>Open the target plan in Plan Details.</li>
+        <li>Tap the delete icon (trash can) in the top app bar.</li>
+        <li>In the "Delete Plan?" confirmation dialog, tap "Delete".</li>
+      </ol>
+    </td>
+  </tr>
+  <tr>
+    <td class="label-col">Expected Result</td>
+    <td class="val-col">The plan is deleted, the user is navigated back to the Plans list, and the plan card is no longer shown. All associated child tasks are deleted via Room SQLite foreign key cascade.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Post-conditions</td>
+    <td class="val-col">The plan is removed from <code>family_plans</code>, and its tasks are removed from <code>plan_tasks</code>.</td>
+  </tr>
+  <tr>
+    <td class="label-col">Status</td>
+    <td class="val-col"><span class="status-pass">Pass</span></td>
+  </tr>
+</table>
+
+</body>
+</html>
